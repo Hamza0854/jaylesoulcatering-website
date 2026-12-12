@@ -179,3 +179,9 @@
 .t-fb b{margin-top:calc(8*var(--u));font-family:var(--f-disp);font-weight:400;font-size:calc(24*var(--u));color:var(--cream)}
 .t-fb small{font-family:var(--f-script);font-size:calc(24*var(--u));color:var(--red-hi)}
 @media (max-width:767px){.t-fb svg{width:46px;height:46px;padding:12px}.t-fb b{font-size:16px}.t-fb small{font-size:16px}}
+
+/* Facebook video with a thumbnail photo */
+.t-fb.has-poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.t-fb.has-poster::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.15) 40%,rgba(0,0,0,.75) 100%)}
+.t-fb.has-poster svg,.t-fb.has-poster b,.t-fb.has-poster small{position:relative;z-index:2}
+.t-fb.has-poster b,.t-fb.has-poster small{text-shadow:0 2px 8px rgba(0,0,0,.8)}

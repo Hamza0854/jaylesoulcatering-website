@@ -111,7 +111,8 @@ admin_start($t ? 'Edit testimonial' : 'Add testimonial', $admin, $t ? 'reviews' 
   <label class="span2">YouTube or Facebook video link
     <input type="url" name="embed" maxlength="500" placeholder="https://www.facebook.com/reel/…  or  https://youtube.com/shorts/…" value="<?= e($v['embed']) ?>">
     <small>YouTube videos play right on the page. Facebook blocks embedding of most reels (music/copyright), so Facebook links show a “Watch on Facebook” tile —
-      to play a Facebook reel on the page, download it and upload the MP4 below instead (best quality).</small></label>
+      to play a Facebook reel on the page, download it and upload the MP4 below instead (best quality).
+      <b>Thumbnail:</b> for a Facebook link, add a photo below (e.g. a screenshot of the reel) — it's shown as the video's cover with a play button.</small></label>
 
   <label>Upload video (MP4/MOV/WebM, max <?= $videoMb ?> MB)<input type="file" name="video" accept="video/mp4,video/quicktime,video/webm"></label>
   <label>Upload photos (JPG/PNG, max <?= $photoMb ?> MB each)<input type="file" name="photos[]" accept="image/jpeg,image/png,image/webp" multiple></label>

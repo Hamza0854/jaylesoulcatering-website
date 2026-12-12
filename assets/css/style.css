@@ -1039,8 +1039,8 @@ a.filter{display:inline-flex;align-items:center}
 
 /* testimonials on desktop: smaller cards */
 @media (min-width:768px){
-  .testi-all .t-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(14*var(--u))}
-  .testi:not(.testi-all) .t-grid{grid-template-columns:repeat(3,minmax(0,calc(250*var(--u))));justify-content:start}
+  .testi-all .t-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:calc(12*var(--u))}
+  .t-grid.t-home{grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(14*var(--u))}
   .t-body{padding:calc(14*var(--u)) calc(16*var(--u)) calc(16*var(--u))}
   .t-body p{font-size:calc(13*var(--u))}
   .t-who{margin-top:calc(10*var(--u));padding-top:calc(10*var(--u))}
@@ -1049,3 +1049,18 @@ a.filter{display:inline-flex;align-items:center}
 }
 /* video-only cards: no empty line above the name */
 .t-body>.t-who:first-child{margin-top:0;padding-top:0;border-top:0}
+
+/* shop: the "We Bring the Flavor" circle sits under the list, never on top of the staff photo */
+.cat-copy .cat-bubble{position:relative;top:auto;right:auto;bottom:auto;width:calc(108*var(--u));height:calc(108*var(--u));margin-top:calc(16*var(--u));padding:calc(12*var(--u));font-size:calc(15*var(--u));box-shadow:0 0 0 calc(2.5*var(--u)) var(--gold),0 10px 24px rgba(0,0,0,.6)}
+.cat-media::before{background:linear-gradient(90deg,#0b0b0b 0%,rgba(11,11,11,0) 9%,rgba(11,11,11,0) 91%,#0b0b0b 100%)}
+.cat-media img{object-position:center top}
+@media (max-width:767px){
+  .cat-copy .cat-bubble{width:100px;height:100px;margin-top:16px;padding:12px;font-size:14px;box-shadow:0 0 0 3px var(--gold),0 10px 24px rgba(0,0,0,.6)}
+  .cat-media{height:auto;aspect-ratio:4/3}
+  .cat-media::before{background:linear-gradient(180deg,#0b0b0b 0%,rgba(11,11,11,0) 10%,rgba(11,11,11,0) 90%,#0b0b0b 100%)}
+}
+
+/* home: "Fed by Chef Jay?" strip under the video cards */
+.t-home+.t-share{margin-top:calc(22*var(--u))}
+/* shop products on phones: keep the product photo inside its box */
+@media (max-width:767px){.p-img img{max-height:126px;max-width:100%;width:auto;height:auto}}

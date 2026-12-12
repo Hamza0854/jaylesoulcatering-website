@@ -81,7 +81,7 @@ function resolve_redirect(string $url): ?string
     return is_string($final) && preg_match('#^https://([a-z0-9-]+\.)*facebook\.com/#i', $final) ? $final : null;
 }
 
-function embed_html(string $provider, string $url, string $title): string
+function embed_html(string $provider, string $url, string $title, ?string $poster = null): string
 {
     if ($provider === 'youtube' && preg_match('#v=([A-Za-z0-9_-]{11})#', $url, $m)) {
         return '<iframe src="https://www.youtube-nocookie.com/embed/' . $m[1] . '?rel=0&amp;playsinline=1" title="' . e($title)
@@ -91,7 +91,9 @@ function embed_html(string $provider, string $url, string $title): string
         // Facebook refuses to embed many reels (music/copyright, private, or owner setting) and we can't
         // detect that from our page, so Facebook videos open on Facebook instead of showing a broken box.
         // Tip: download the reel and upload the MP4 in the admin panel to play it right here, in full quality.
-        return '<a class="t-fb" href="' . e($url) . '" target="_blank" rel="noopener" aria-label="' . e($title) . ' — watch on Facebook">'
+        // A photo added to the testimonial (e.g. a screenshot of the reel) is shown as its thumbnail.
+        return '<a class="t-fb' . ($poster ? ' has-poster' : '') . '" href="' . e($url) . '" target="_blank" rel="noopener" aria-label="' . e($title) . ' — watch on Facebook">'
+             . ($poster ? '<img src="' . e($poster) . '" alt="" loading="lazy">' : '')
              . '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>'
              . '<b>Watch the Video</b><small>on Facebook</small></a>';
     }
@@ -185,13 +187,16 @@ function testimonial_card(array $t, int $delay = 0): string
     $images = array_values(array_filter($t['media'], fn($m) => $m['type'] === 'image'));
     $video  = array_values(array_filter($t['media'], fn($m) => $m['type'] === 'video'))[0] ?? null;
     $label  = $t['kind'] === 'video' ? 'Video Review' : ($t['kind'] === 'photo' ? 'Photo Review' : '');
+    // Facebook link + photo: the first photo becomes the video's thumbnail
+    $poster = null;
+    if (!$video && $t['embed_provider'] === 'facebook' && $images) $poster = media_url(array_shift($images));
     $h = '<article class="t-card reveal" data-type="' . e($t['kind']) . '"' . ($delay ? ' data-delay="' . $delay . '"' : '') . '>';
 
     if ($t['embed_url'] || $video) {
         $h .= '<div class="t-media vert"><span class="t-kind">' . $label . '</span>';
         $h .= $video
             ? '<video src="' . e(media_url($video)) . '#t=0.1" controls playsinline preload="metadata"></video>'
-            : embed_html((string) $t['embed_provider'], (string) $t['embed_url'], 'Video testimonial from ' . $t['author_name']);
+            : embed_html((string) $t['embed_provider'], (string) $t['embed_url'], 'Video testimonial from ' . $t['author_name'], $poster);
         $h .= '</div>';
     } elseif ($images) {
         $h .= '<div class="t-media photo"><span class="t-kind">' . $label . '</span>'
