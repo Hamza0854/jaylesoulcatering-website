@@ -1064,3 +1064,27 @@ a.filter{display:inline-flex;align-items:center}
 .t-home+.t-share{margin-top:calc(22*var(--u))}
 /* shop products on phones: keep the product photo inside its box */
 @media (max-width:767px){.p-img img{max-height:126px;max-width:100%;width:auto;height:auto}}
+
+/* gallery video tile with a thumbnail */
+.g-video .g-thumb{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;filter:none}
+.g-video .g-play{background:linear-gradient(180deg,rgba(11,11,11,.25) 0%,rgba(11,11,11,.55) 60%,rgba(11,11,11,.85) 100%)}
+.g-video .g-play b,.g-video .g-play small{text-shadow:0 2px 8px rgba(0,0,0,.9)}
+
+/* about page text */
+.about-copy .about-lead{font-family:var(--f-head);font-weight:500;font-size:calc(17*var(--u));letter-spacing:.04em;text-transform:uppercase;color:var(--gold-l)}
+.about-copy .about-sub{margin-top:calc(22*var(--u));font-family:var(--f-disp);font-weight:400;font-size:calc(22*var(--u));line-height:1.1;letter-spacing:.01em;text-transform:uppercase;color:var(--cream)}
+.about-copy .about-sub em{font-style:normal;color:var(--red-hi)}
+.about-copy .about-sub+p{margin-top:calc(8*var(--u))}
+.about-list{margin-top:calc(10*var(--u));display:grid;gap:calc(7*var(--u))}
+.about-list li{position:relative;padding-left:calc(20*var(--u))}
+.about-list li::before{content:"";position:absolute;left:0;top:calc(8*var(--u));width:calc(9*var(--u));height:calc(9*var(--u));border-radius:50%;background:var(--goldgrad)}
+.about-copy .about-sign{margin-top:calc(18*var(--u));font-family:var(--f-script);font-size:calc(26*var(--u));line-height:1.2;color:var(--red-hi)}
+
+/* home hero: bigger title + chef hat, sitting higher; menu shifted right */
+.page-home .hero-text{top:calc(4*var(--u))}
+.page-home .wm-hat{width:calc(112*var(--u));height:calc(78*var(--u));margin-left:calc(-4*var(--u))}
+.page-home .wm-line{margin-top:calc(10*var(--u));font-size:calc(57*var(--u))}
+.page-home .wm-cat{width:calc(392*var(--u));height:calc(26*var(--u));margin-top:calc(-2*var(--u))}
+.page-home .wm-cat b{font-size:calc(22*var(--u))}
+.page-home .wm-script{font-size:calc(54*var(--u))}
+@media (min-width:768px){.page-home .nav{margin-left:calc(150*var(--u))}}
